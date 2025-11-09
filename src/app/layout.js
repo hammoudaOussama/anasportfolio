@@ -4,8 +4,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Hammouda Oussama - Full Stack Developer',
-  description: 'Portfolio of Hammouda Oussama, a passionate full-stack developer',
+  title: 'Anas Maaqboul - Fitness Trainer & Coach',
+  description: 'Portfolio of Anas Maaqboul, a dedicated fitness trainer and coach specializing in personalized training programs and nutrition guidance to help clients achieve their health and fitness goals.',
 }
 
 export default function RootLayout({ children }) {

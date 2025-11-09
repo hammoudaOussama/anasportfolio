@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import {FaWhatsapp, FaFacebook} from 'react-icons/fa';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -59,7 +60,7 @@ const Header = () => {
                         className="text-2xl font-bold gradient-text cursor-pointer"
                         onClick={() => scrollToSection('home')}
                     >
-                        Hammouda Oussama
+                        Anass Maqboul
                     </div>
 
                     {/* Desktop Navigation */}

@@ -1,206 +1,216 @@
 'use client';
 
 import { useState } from 'react';
+import { Eye } from 'lucide-react';
 
 const Skills = () => {
-    const [activeCategory, setActiveCategory] = useState('Frontend');
+    const [selectedSkill, setSelectedSkill] = useState(null);
 
-    const skillCategories = {
-        Frontend: {
-            icon: '🎨',
-            skills: [
-                { name: 'React', level: 95, color: 'from-cyan-400 to-blue-500' },
-                { name: 'Next.js', level: 90, color: 'from-gray-400 to-gray-600' },
-                { name: 'TypeScript', level: 88, color: 'from-blue-400 to-blue-600' },
-                { name: 'Vue.js', level: 85, color: 'from-green-400 to-green-600' },
-                { name: 'Angular', level: 92, color: 'from-teal-400 to-cyan-500' },
-                { name: 'SASS/SCSS', level: 87, color: 'from-pink-400 to-rose-500' },
-            ]
-        },
-        Backend: {
-            icon: '⚙️',
-            skills: [
-                { name: 'Node.js', level: 90, color: 'from-green-400 to-green-600' },
-                { name: 'Python', level: 90, color: 'from-yellow-400 to-orange-500' },
-                { name: 'Express.js', level: 88, color: 'from-gray-400 to-gray-600' },
-                { name: 'Django', level: 90, color: 'from-green-600 to-green-800' },
-                { name: 'REST APIs', level: 85, color: 'from-blue-400 to-blue-600' },
-                { name: 'Java', level: 93, color: 'from-pink-400 to-purple-500' },
-            ]
-        },
-        Database: {
-            icon: '🗄️',
-            skills: [
-                { name: 'MongoDB', level: 90, color: 'from-green-400 to-green-600' },
-                { name: 'PostgreSQL', level: 85, color: 'from-blue-400 to-blue-600' },
-                { name: 'MySQL', level: 82, color: 'from-orange-400 to-orange-600' },
-                { name: 'Firebase', level: 88, color: 'from-yellow-400 to-orange-500' },
-                { name: 'Redis', level: 78, color: 'from-red-400 to-red-600' },
-                { name: 'Supabase', level: 80, color: 'from-green-400 to-teal-500' },
-            ]
-        },
-        Tools: {
-            icon: '🛠️',
-            skills: [
-                { name: 'Git', level: 95, color: 'from-orange-400 to-red-500' },
-                { name: 'Docker', level: 82, color: 'from-blue-400 to-blue-600' },
-                { name: 'AWS', level: 78, color: 'from-orange-400 to-yellow-500' },
-                { name: 'Vercel', level: 90, color: 'from-gray-400 to-gray-600' },
-                { name: 'Jest', level: 85, color: 'from-red-400 to-red-600' },
-                { name: 'Figma', level: 87, color: 'from-purple-400 to-pink-500' },
-            ]
-        }
-    };
-
-    const certifications = [
+    const skills = [
         {
-            name: 'IBM Data Science Professional Certificate',
-            issuer: 'IBM    ',
-            date: '2024',
-            badge: 'https://www.coursera.org/account/accomplishments/specialization/certificate/IM95Y8BNOPYB'
+            id: 1,
+            title: "Strength Training",
+            shortDescription: "Build muscle and improve overall strength.",
+            fullDescription: "Strength training focuses on improving muscle strength and endurance through resistance exercises. This includes weightlifting, bodyweight exercises, and functional movements tailored to individual fitness levels.",
+            image: "/images/strenghttraining.jpeg",
+            certifications: ["Certified Strength Coach", "NASM-CPT"],
+            features: [
+                "Personalized Strength Programs",
+                "Progressive Overload Techniques",
+                "Injury Prevention Strategies",
+                "Functional Movement Training"
+            ]
         },
         {
-            name: 'Jenkins Specialization',
-            issuer: 'LeanKartS',
-            date: '2024',
-            badge: 'https://www.coursera.org/account/accomplishments/specialization/certificate/6PG0PDA03O3N'
+            id: 2,
+            title: "Cardio Fitness",
+            shortDescription: "Improve heart health and endurance.",
+            fullDescription: "Cardio fitness programs are designed to enhance cardiovascular health, stamina, and overall energy levels. Activities include running, cycling, HIIT, and other aerobic exercises.",
+            image: "/images/cardiofitness.jpeg",
+            certifications: ["ACE Certified Personal Trainer"],
+            features: [
+                "HIIT Workouts",
+                "Endurance Training",
+                "Heart Rate Monitoring",
+                "Fat-Burning Programs"
+            ]
         },
         {
-            name: '.Net Full Stack Development',
-            issuer: 'BoardInfinity',
-            date: '2022',
-            badge: 'https://www.coursera.org/account/accomplishments/certificate/S41GXRZSPNJV'
+            id: 3,
+            title: "Flexibility & Mobility",
+            shortDescription: "Enhance range of motion and prevent injuries.",
+            fullDescription: "Flexibility and mobility training focuses on improving joint range of motion, reducing stiffness, and preventing injuries. This includes stretching routines, yoga, and foam rolling techniques.",
+            image: "/images/flexiblitymobility.jpeg",
+            certifications: ["Yoga Instructor Certification"],
+            features: [
+                "Dynamic Stretching",
+                "Yoga Sessions",
+                "Foam Rolling Techniques",
+                "Posture Correction"
+            ]
+        },
+        {
+            id: 4,
+            title: "Nutrition Coaching",
+            shortDescription: "Personalized meal plans for fitness goals.",
+            fullDescription: "Nutrition coaching provides tailored meal plans and guidance to help clients achieve their fitness goals, whether it's weight loss, muscle gain, or overall health improvement.",
+            image: "https://images.unsplash.com/photo-1543353071-873f17a7a088?w=600&h=400&fit=crop",
+            certifications: ["Certified Nutrition Specialist"],
+            features: [
+                "Custom Meal Plans",
+                "Macronutrient Tracking",
+                "Healthy Recipes",
+                "Supplement Guidance"
+            ]
         }
     ];
 
+    const openModal = (skill) => {
+        setSelectedSkill(skill);
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+        setSelectedSkill(null);
+        document.body.style.overflow = 'unset';
+    };
+
     return (
-        <section id="skills" className="py-20 px-4 bg-gray-800/30">
+        <section id="skills" className="py-20 px-4">
             <div className="max-w-7xl mx-auto">
                 <div className="text-center mb-16">
                     <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                        <span className="gradient-text">Skills & Technologies</span>
+                        <span className="gradient-text">Skills & Expertise</span>
                     </h2>
                     <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                        Here are the technologies and tools I work with to bring ideas to life.
+                        Explore the skills and certifications that I bring to help you achieve your fitness goals.
                     </p>
                     <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto mt-6"></div>
                 </div>
 
-                {/* Skills Section */}
-                <div className="mb-16">
-                    {/* Category Tabs */}
-                    <div className="flex flex-wrap justify-center gap-4 mb-12">
-                        {Object.keys(skillCategories).map((category) => (
-                            <button
-                                key={category}
-                                onClick={() => setActiveCategory(category)}
-                                className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${activeCategory === category
-                                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
-                                        : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                                    }`}
-                            >
-                                <span className="mr-2">{skillCategories[category].icon}</span>
-                                {category}
-                            </button>
-                        ))}
-                    </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {skills.map((skill) => (
+                        <div
+                            key={skill.id}
+                            className="group bg-gray-800 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300 border border-gray-700 hover:border-blue-500/50"
+                        >
+                            {/* Skill Image */}
+                            <div className="relative h-48 overflow-hidden">
+                                <div
+                                    className="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-300"
+                                    style={{ backgroundImage: `url(${skill.image})` }}
+                                ></div>
+                                <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-300"></div>
 
-                    {/* Skills Grid */}
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {skillCategories[activeCategory].skills.map((skill, index) => (
-                            <div
-                                key={skill.name}
-                                className="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-500/50 transition-all duration-300"
-                                style={{ animationDelay: `${index * 0.1}s` }}
-                            >
-                                <div className="flex justify-between items-center mb-3">
-                                    <h3 className="text-lg font-semibold text-white">{skill.name}</h3>
-                                    <span className="text-blue-400 font-medium">{skill.level}%</span>
-                                </div>
-
-                                {/* Progress Bar */}
-                                <div className="w-full bg-gray-700 rounded-full h-2">
-                                    <div
-                                        className={`h-2 rounded-full bg-gradient-to-r ${skill.color} transition-all duration-1000 ease-out`}
-                                        style={{ width: `${skill.level}%` }}
-                                    ></div>
+                                {/* Overlay on hover */}
+                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <button
+                                        onClick={() => openModal(skill)}
+                                        className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center"
+                                    >
+                                        <Eye size={16} className="mr-2" />
+                                        View Details
+                                    </button>
                                 </div>
                             </div>
-                        ))}
-                    </div>
-                </div>
 
-                {/* Certifications Section */}
-                <div className="text-center mb-12">
-                    <h3 className="text-3xl font-bold mb-8">
-                        <span className="gradient-text">Certifications</span>
-                    </h3>
+                            {/* Skill Info */}
+                            <div className="p-6">
+                                <h3 className="text-xl font-semibold mb-3 text-blue-400 group-hover:text-blue-300 transition-colors">
+                                    {skill.title}
+                                </h3>
+                                <p className="text-gray-300 mb-4 text-sm leading-relaxed">
+                                    {skill.shortDescription}
+                                </p>
 
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {certifications.map((cert, index) => (
-                            <div
-                                key={index}
-                                className="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-500/50 transition-all duration-300 hover:transform hover:scale-105"
-                            >
-                                {/* Badge Placeholder */}
-                                <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
-                                    <span className="text-2xl">🏆</span>
+                                {/* Certifications */}
+                                <div className="flex flex-wrap gap-2 mb-4">
+                                    {skill.certifications.map((cert, index) => (
+                                        <span
+                                            key={index}
+                                            className="px-2 py-1 bg-blue-500/20 text-blue-300 rounded text-xs font-medium"
+                                        >
+                                            {cert}
+                                        </span>
+                                    ))}
                                 </div>
 
-                                <h4 className="text-lg font-semibold mb-2 text-blue-400">{cert.name}</h4>
-                                <p className="text-gray-300 mb-2">{cert.issuer}</p>
-                                <p className="text-gray-500 text-sm">{cert.date}</p>
+                                <button
+                                    onClick={() => openModal(skill)}
+                                    className="text-blue-400 hover:text-blue-300 transition-colors text-sm font-medium"
+                                >
+                                    Learn More →
+                                </button>
                             </div>
-                        ))}
-                    </div>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Additional Info */}
-                <div className="grid md:grid-cols-2 gap-8 mt-16">
-                    <div className="bg-gradient-to-br from-blue-500/10 to-purple-500/10 p-8 rounded-lg border border-blue-500/20">
-                        <h3 className="text-2xl font-bold mb-4 gradient-text">What I'm Learning</h3>
-                        <ul className="space-y-3 text-gray-300">
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
-                                Web3 & Blockchain Development
-                            </li>
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-purple-400 rounded-full mr-3"></div>
-                                Machine Learning with TensorFlow
-                            </li>
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></div>
-                                Advanced DevOps with Kubernetes
-                            </li>
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
-                                Mobile Development with React Native
-                            </li>
-                        </ul>
-                    </div>
+                {/* Modal */}
+                {selectedSkill && (
+                    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                        <div className="bg-gray-800 rounded-xl max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-700">
+                            {/* Modal Header */}
+                            <div className="sticky top-0 bg-gray-800 border-b border-gray-700 p-6 flex justify-between items-center">
+                                <h3 className="text-2xl font-bold gradient-text">{selectedSkill.title}</h3>
+                                <button
+                                    onClick={closeModal}
+                                    className="text-gray-400 hover:text-white transition-colors text-2xl"
+                                >
+                                    ×
+                                </button>
+                            </div>
 
-                    <div className="bg-gradient-to-br from-green-500/10 to-cyan-500/10 p-8 rounded-lg border border-green-500/20">
-                        <h3 className="text-2xl font-bold mb-4 gradient-text">My Approach</h3>
-                        <ul className="space-y-3 text-gray-300">
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
-                                Clean, maintainable code
-                            </li>
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></div>
-                                User-centered design thinking
-                            </li>
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
-                                Performance optimization
-                            </li>
-                            <li className="flex items-center">
-                                <div className="w-2 h-2 bg-purple-400 rounded-full mr-3"></div>
-                                Continuous learning & improvement
-                            </li>
-                        </ul>
+                            {/* Modal Content */}
+                            <div className="p-6">
+                                <div className="grid lg:grid-cols-2 gap-8">
+                                    {/* Skill Image */}
+                                    <div>
+                                        <div
+                                            className="w-full h-64 bg-cover bg-center rounded-lg mb-4"
+                                            style={{ backgroundImage: `url(${selectedSkill.image})` }}
+                                        ></div>
+
+                                        {/* Certifications */}
+                                        <div className="mb-6">
+                                            <h4 className="text-lg font-semibold mb-3 text-blue-400">Certifications</h4>
+                                            <div className="flex flex-wrap gap-2">
+                                                {selectedSkill.certifications.map((cert, index) => (
+                                                    <span
+                                                        key={index}
+                                                        className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-lg text-sm"
+                                                    >
+                                                        {cert}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Skill Details */}
+                                    <div>
+                                        <div className="mb-6">
+                                            <h4 className="text-lg font-semibold mb-3 text-blue-400">About This Skill</h4>
+                                            <p className="text-gray-300 leading-relaxed">{selectedSkill.fullDescription}</p>
+                                        </div>
+
+                                        <div>
+                                            <h4 className="text-lg font-semibold mb-3 text-blue-400">Key Features</h4>
+                                            <ul className="space-y-2">
+                                                {selectedSkill.features.map((feature, index) => (
+                                                    <li key={index} className="flex items-center text-gray-300">
+                                                        <div className="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                                                        {feature}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </section>
     );

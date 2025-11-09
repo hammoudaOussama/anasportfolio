@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Instagram, Twitter } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -41,14 +41,14 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'hammoudaoussama23@gmail.com',
-      href: 'mailto:hammoudaoussama23@gmail.com'
+      value: 'anassmaqboul06@gmail.com',
+      href: 'mailto:anassmaqboul06@gmail.com'
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '(+212) 696634669',
-      href: 'tel:+212696634669'
+      value: '(+212) 684815450',
+      href: 'tel:+212684815450'
     },
     {
       icon: MapPin,
@@ -60,18 +60,12 @@ const Contact = () => {
 
   const socialLinks = [
     {
-      icon: Github,
-      label: 'GitHub',
-      href: 'https://github.com/hammoudaoussama',
-      color: 'hover:text-gray-400'
+      icon: Instagram,
+      label: 'Instagram',
+      href: 'https://www.instagram.com/maqboul_goo_gym/',
+      color: 'hover:text-blue-500'
     },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/oussama-hammouda-202840271/',
-      color: 'hover:text-blue-400'
-    },
-    
+   
   ];
 
   return (
@@ -82,7 +76,7 @@ const Contact = () => {
             <span className="gradient-text">Let's Work Together</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Have a project in mind? I'd love to hear about it. Let's chat and bring your ideas to life!
+            for coaching or fitness guidance, feel free to reach out through any of the methods below.
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto mt-6"></div>
         </div>
@@ -139,8 +133,7 @@ const Contact = () => {
                 <span className="text-green-400 font-semibold">Available for Work</span>
               </div>
               <p className="text-gray-300 text-sm">
-                I'm currently available for freelance projects and full-time opportunities.
-                Let's discuss how we can work together!
+                I'm currently open to new coaching opportunities and collaborations.
               </p>
             </div>
           </div>
@@ -163,7 +156,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-colors"
-                    placeholder="Hammouda Oussama"
+                    placeholder=""
                   />
                 </div>
                 <div>
@@ -177,7 +170,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 transition-colors"
-                    placeholder="test@example.com"
+                    placeholder=""
                   />
                 </div>
               </div>
@@ -253,7 +246,7 @@ const Contact = () => {
           <h3 className="text-xl font-semibold mb-6 text-white">Prefer a Quick Call?</h3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://calendly.com/hammoudaoussama23"
+              href="https://calendly.com/anassmaqboul06"
               className="px-8 py-3 bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-lg hover:from-green-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105"
               target="_blank"
               rel="noopener noreferrer"
@@ -261,7 +254,7 @@ const Contact = () => {
               📅 Schedule a Call
             </a>
             <a
-              href="mailto:hammoudaoussama23@gmail.com?subject=Quick Question"
+              href="mailto:anassmaqboul06@gmail.com?subject=Quick Question"
               className="px-8 py-3 border-2 border-blue-400 text-blue-400 rounded-lg hover:bg-blue-400 hover:text-white transition-all duration-300"
             >
               ✉️ Quick Email

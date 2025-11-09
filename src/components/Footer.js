@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Github, Linkedin, Mail, ArrowUp, Heart, QrCode } from 'lucide-react';
+import {FaWhatsapp,FaInstagram } from 'react-icons/fa';
+import { Mail, ArrowUp, Heart } from 'lucide-react';
 
 const Footer = () => {
   const [showQR, setShowQR] = useState(false);
@@ -22,18 +23,18 @@ const Footer = () => {
 
   const socialLinks = [
     {
-      name: 'GitHub',
-      href: 'https://github.com/hammoudaoussama',
-      icon: Github,
+      name: 'Instagram',
+      href: 'https://www.instagram.com/maqboul_goo_gym/',
+      icon: FaInstagram,
     },
     {
-      name: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/oussama-hammouda-202840271/',
-      icon: Linkedin,
+      name: 'WhatsApp',
+      href: 'https://wa.me/+212684815450',
+      icon: FaWhatsapp,
     },
     {
       name: 'Email',
-      href: 'mailto:hammoudaoussama23@gmail.com',
+      href: 'mailto:anassmaqboul06@gmail.com',
       icon: Mail,
     },
   ];
@@ -50,10 +51,9 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="md:col-span-2">
-            <h3 className="text-2xl font-bold gradient-text mb-4">Hammouda Oussama</h3>
+            <h3 className="text-2xl font-bold gradient-text mb-4">Anas Maqboul</h3>
             <p className="text-gray-400 mb-4 leading-relaxed">
-              Full-Stack Developer passionate about creating beautiful, functional web applications
-              that solve real-world problems. Let's build something amazing together!
+             Fitness coach specializing in personalized training programs and nutrition guidance to help clients achieve their health and fitness goals.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
@@ -88,14 +88,12 @@ const Footer = () => {
             </ul>
           </div>
 
-         
-
           {/* Contact Info */}
           <div>
             <h4 className="text-lg font-semibold mb-4 text-white">Get In Touch</h4>
             <div className="space-y-2 text-gray-400">
-              <p>📧 hammoudaoussama23@gmail.com</p>
-              <p>📱(+212)696634669</p>
+              <p>📧 anassmaqboul06@gmail.com</p>
+              <p>📱(+212)684815450</p>
               <p>📍 Casablanca, Morocco</p>
               <div className="mt-4">
                 <div className="inline-flex items-center px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">

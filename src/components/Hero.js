@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
+import { FaWhatsapp, FaFacebook,FaInstagram } from 'react-icons/fa';
 
 const Hero = () => {
     const [mounted, setMounted] = useState(false);
@@ -32,47 +33,46 @@ const Hero = () => {
                     <h1 className="text-5xl md:text-7xl font-bold mb-6">
                         Hi, I'm{' '}
                         <span className="gradient-text animate-float">
-                            Hammouda Oussama
+                            Anas Maqboul
                         </span>
                     </h1>
 
                     <div className="text-xl md:text-2xl text-gray-300 mb-6">
-                        <span className="typing-animation">Full-Stack Developer & AI and cloud Engineer</span>
+                        <span className="typing-animation">Fitness and Nutrition Coach</span>
                     </div>
 
                     <p className="text-lg text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
-                        I create beautiful, functional web applications that solve real-world problems.
-                        Passionate about clean code, user experience, and continuous learning.
+                       i specialize in coaching individuals to achieve their fitness goals through personalized training programs and nutrition guidance. Let's work together to transform your health and fitness journey.
                     </p>
 
-                    {/* Social Links */}
-                    <div className="flex justify-center space-x-6 mb-12">
-                        <a
-                            href="https://github.com/hammoudaoussama"
-                            className="p-3 bg-gray-800/50 backdrop-blur-sm rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110 group"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="GitHub Profile"
-                        >
-                            <Github size={24} className="group-hover:text-blue-400 transition-colors" />
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/oussama-hammouda-202840271/"
-                            className="p-3 bg-gray-800/50 backdrop-blur-sm rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110 group"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="LinkedIn Profile"
-                        >
-                            <Linkedin size={24} className="group-hover:text-blue-400 transition-colors" />
-                        </a>
-                        <a
-                            href="mailto:hammoudaoussama23@gmail.com"
-                            className="p-3 bg-gray-800/50 backdrop-blur-sm rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110 group"
-                            aria-label="Send Email"
-                        >
-                            <Mail size={24} className="group-hover:text-blue-400 transition-colors" />
-                        </a>
-                    </div>
+                  {/* Social Links */}
+<div className="flex justify-center space-x-6 mb-12">
+    <a
+        href="https://www.instagram.com/maqboul_goo_gym/"
+        className="p-3 bg-gray-800/50 backdrop-blur-sm rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110 group"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram Profile"
+    >
+        <FaInstagram size={24} className="group-hover:text-blue-400 transition-colors" />
+    </a>
+    <a
+        href="https://wa.me/+212684815450"
+        className="p-3 bg-gray-800/50 backdrop-blur-sm rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110 group"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+    >
+        <FaWhatsapp size={24} className="group-hover:text-green-400 transition-colors" />
+    </a>
+    <a
+        href="mailto:anassmaqboul06@gmail.com"
+        className="p-3 bg-gray-800/50 backdrop-blur-sm rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110 group"
+        aria-label="Send Email"
+    >
+        <Mail size={24} className="group-hover:text-blue-400 transition-colors" />
+    </a>
+</div>
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
